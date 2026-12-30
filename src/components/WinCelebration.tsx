@@ -181,7 +181,7 @@ export function WinCelebration({
           </div>
         </div>
         <button type="button" className="btn-primary btn-primary--large" onClick={onPlayAgain}>
-          Play New Winning Deal
+          Play Again
         </button>
       </div>
     </div>

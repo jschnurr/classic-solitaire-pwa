@@ -210,22 +210,6 @@ export default function App() {
     });
   }, [clearHint, preferences.drawMode, state.seed]);
 
-  const handleNewRandomDeal = useCallback(() => {
-    clearHint();
-    setIsAutoCompleting(false);
-    countedCurrentGameRef.current = false;
-    countedWinRef.current = false;
-    const randomSeed = Math.floor(Math.random() * 2_000_000_000) + 1;
-    soundEngine.playCardFlip();
-    dispatch({
-      type: 'NEW_GAME',
-      seed: randomSeed,
-      drawMode: preferences.drawMode,
-      dealType: 'random',
-      dealNumber: null,
-    });
-  }, [clearHint, preferences.drawMode]);
-
   const handleReplayDeal = useCallback(() => {
     clearHint();
     setIsAutoCompleting(false);
@@ -809,13 +793,9 @@ export default function App() {
       {/* Modals */}
       <PlayModal
         open={activeModal === 'play'}
-        dealType={state.dealType}
-        dealNumber={state.dealNumber}
-        drawMode={preferences.drawMode}
         onClose={() => setActiveModal(null)}
-        onNewWinningDeal={handleNewWinningDeal}
-        onReplayDeal={handleReplayDeal}
-        onNewRandomDeal={handleNewRandomDeal}
+        onNewGame={handleNewWinningDeal}
+        onRestartGame={handleReplayDeal}
       />
 
       <ThemesModal

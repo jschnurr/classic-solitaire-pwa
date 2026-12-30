@@ -1,4 +1,4 @@
-import type { DealType, DrawMode, GameStats, Preferences } from '../engine/types';
+import type { GameStats, Preferences } from '../engine/types';
 import { CARD_BACK_THEMES, FELT_THEMES } from '../themes/themes';
 import { ModalDialog } from './ModalDialog';
 
@@ -11,70 +11,35 @@ function formatBestTime(seconds: number | null): string {
 
 interface PlayModalProps {
   open: boolean;
-  dealType: DealType;
-  dealNumber: number | null;
-  drawMode: DrawMode;
   onClose: () => void;
-  onNewWinningDeal: () => void;
-  onReplayDeal: () => void;
-  onNewRandomDeal: () => void;
+  onNewGame: () => void;
+  onRestartGame: () => void;
 }
 
-export function PlayModal({
-  open,
-  dealType,
-  dealNumber,
-  drawMode,
-  onClose,
-  onNewWinningDeal,
-  onReplayDeal,
-  onNewRandomDeal,
-}: PlayModalProps) {
+export function PlayModal({ open, onClose, onNewGame, onRestartGame }: PlayModalProps) {
   return (
-    <ModalDialog open={open} title="New Game" onClose={onClose}>
-      <p className="modal-subtitle">
-        Current:{' '}
-        <strong>
-          {dealType === 'winning' && dealNumber ? `Winning Deal #${dealNumber}` : 'Random Deal'}
-        </strong>{' '}
-        • Draw {drawMode}
-      </p>
-
+    <ModalDialog open={open} title="Play" onClose={onClose}>
       <div className="modal-actions">
         <button
           type="button"
           className="btn-primary btn-primary--large"
           onClick={() => {
-            onNewWinningDeal();
+            onNewGame();
             onClose();
           }}
         >
-          New Winning Deal
-          <span className="btn-subtext">Guaranteed solvable shuffle</span>
+          New Game
         </button>
 
         <button
           type="button"
           className="btn-secondary btn-secondary--large"
           onClick={() => {
-            onReplayDeal();
+            onRestartGame();
             onClose();
           }}
         >
-          Replay Current Deal
-          <span className="btn-subtext">Start this exact hand from the beginning</span>
-        </button>
-
-        <button
-          type="button"
-          className="btn-secondary btn-secondary--large"
-          onClick={() => {
-            onNewRandomDeal();
-            onClose();
-          }}
-        >
-          New Random Deal
-          <span className="btn-subtext">Classic pure random shuffle</span>
+          Restart This Game
         </button>
       </div>
     </ModalDialog>
