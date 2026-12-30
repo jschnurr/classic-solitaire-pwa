@@ -2,9 +2,11 @@ import React, { useCallback, useEffect, useMemo, useReducer, useRef, useState } 
 import { soundEngine } from './audio/soundEngine';
 import { BottomBar } from './components/BottomBar';
 import { CardView } from './components/CardView';
+import { InstallBanner, IosInstallModal } from './components/InstallPrompt';
 import { PlayModal, SettingsModal, ThemesModal } from './components/Modals';
 import { TopBar } from './components/TopBar';
 import { WinCelebration } from './components/WinCelebration';
+import { useInstallPrompt } from './hooks/useInstallPrompt';
 import { dealKlondike } from './engine/deck';
 import { gameReducer } from './engine/gameReducer';
 import { findBestHint } from './engine/hint';
@@ -71,7 +73,8 @@ export default function App() {
   const [stats, setStats] = useState<GameStats>(() => loadStats());
   const [state, dispatch] = useReducer(gameReducer, preferences, createInitialGame);
 
-  const [activeModal, setActiveModal] = useState<'play' | 'themes' | 'settings' | null>(null);
+  const [activeModal, setActiveModal] = useState<'play' | 'themes' | 'settings' | 'ios-install' | null>(null);
+  const install = useInstallPrompt();
   const [hint, setHint] = useState<HintMove | null>(null);
   const [toast, setToast] = useState<string | null>(null);
   const [shakingCardId, setShakingCardId] = useState<string | null>(null);
@@ -617,7 +620,12 @@ export default function App() {
       <div className="playfield">
         <TopBar score={state.score} elapsedSeconds={state.elapsedSeconds} moves={state.moves} />
 
-        <main className="board" aria-label="Solitaire board">
+        <main className="board" aria-label="Senior Solitaire board">
+          <div className="felt-watermark" aria-hidden="true">
+            <span className="felt-watermark__suits">♠ ♥ ♦ ♣</span>
+            <span className="felt-watermark__title">Senior Solitaire</span>
+          </div>
+
           {/* Top Row: Foundations + Spacer + Waste + Stock (flipped if Left-Handed) */}
           <div className="top-row">
             {preferences.leftHanded ? (
@@ -735,6 +743,21 @@ export default function App() {
           </div>
         )}
 
+        {/* Install App Banner (Android native prompt or iOS Safari guide) */}
+        {install.showBanner && !autoCompleteReady && !toast && state.status !== 'won' && (
+          <InstallBanner
+            canInstallNative={install.canInstallNative}
+            onInstallClick={() => {
+              if (install.canInstallNative) {
+                install.promptNativeInstall();
+              } else {
+                setActiveModal('ios-install');
+              }
+            }}
+            onDismiss={install.dismissBanner}
+          />
+        )}
+
         {/* Friendly Toast Banner */}
         {toast && (
           <div className="toast-banner" role="status" aria-live="polite">
@@ -806,9 +829,23 @@ export default function App() {
         open={activeModal === 'settings'}
         preferences={preferences}
         stats={stats}
+        canShowInstall={!install.isStandalone && (install.canInstallNative || install.isIos)}
+        onInstallClick={() => {
+          if (install.canInstallNative) {
+            install.promptNativeInstall();
+          } else {
+            setActiveModal('ios-install');
+          }
+        }}
         onClose={() => setActiveModal(null)}
         onChangePreferences={handleChangePreferences}
         onResetStats={() => setStats(DEFAULT_STATS)}
+      />
+
+      <IosInstallModal
+        open={activeModal === 'ios-install'}
+        isIosNonSafari={install.isIosNonSafari}
+        onClose={() => setActiveModal(null)}
       />
 
       {/* Win Celebration */}

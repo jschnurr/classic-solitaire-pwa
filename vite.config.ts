@@ -10,10 +10,10 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['icon.svg', 'apple-touch-icon.png', 'pwa-192x192.png', 'pwa-512x512.png'],
       manifest: {
-        name: 'Classic Solitaire',
-        short_name: 'Solitaire',
+        name: 'Senior Solitaire',
+        short_name: 'Senior Solitaire',
         description:
-          'Classic ad-free Klondike Solitaire with jumbo easy-to-read cards and offline play.',
+          'Senior Solitaire — ad-free Classic Klondike Solitaire with jumbo easy-to-read cards and offline play.',
         theme_color: '#123e1a',
         background_color: '#1a6b28',
         display: 'standalone',

@@ -156,6 +156,8 @@ interface SettingsModalProps {
   open: boolean;
   preferences: Preferences;
   stats: GameStats;
+  canShowInstall: boolean;
+  onInstallClick: () => void;
   onClose: () => void;
   onChangePreferences: (patch: Partial<Preferences>) => void;
   onResetStats: () => void;
@@ -165,6 +167,8 @@ export function SettingsModal({
   open,
   preferences,
   stats,
+  canShowInstall,
+  onInstallClick,
   onClose,
   onChangePreferences,
   onResetStats,
@@ -174,6 +178,19 @@ export function SettingsModal({
 
   return (
     <ModalDialog open={open} title="Settings" onClose={onClose}>
+      {canShowInstall && (
+        <button
+          type="button"
+          className="btn-primary install-settings-btn"
+          onClick={() => {
+            onClose();
+            onInstallClick();
+          }}
+        >
+          Install App on Home Screen
+          <span className="btn-subtext">Play full-screen &amp; offline with one tap</span>
+        </button>
+      )}
       <div className="settings-list">
         <div className="setting-row">
           <div className="setting-row__info">
