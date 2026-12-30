@@ -210,15 +210,6 @@ export default function App() {
     });
   }, [clearHint, preferences.drawMode, state.seed]);
 
-  const handleReplayDeal = useCallback(() => {
-    clearHint();
-    setIsAutoCompleting(false);
-    countedCurrentGameRef.current = false;
-    countedWinRef.current = false;
-    soundEngine.playCardFlip();
-    dispatch({ type: 'REPLAY_GAME' });
-  }, [clearHint]);
-
   const handleChangePreferences = useCallback((patch: Partial<Preferences>) => {
     setPreferences((prev) => {
       const next = { ...prev, ...patch };
@@ -795,7 +786,6 @@ export default function App() {
         open={activeModal === 'play'}
         onClose={() => setActiveModal(null)}
         onNewGame={handleNewWinningDeal}
-        onRestartGame={handleReplayDeal}
       />
 
       <ThemesModal

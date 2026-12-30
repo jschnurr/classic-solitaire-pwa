@@ -13,12 +13,11 @@ interface PlayModalProps {
   open: boolean;
   onClose: () => void;
   onNewGame: () => void;
-  onRestartGame: () => void;
 }
 
-export function PlayModal({ open, onClose, onNewGame, onRestartGame }: PlayModalProps) {
+export function PlayModal({ open, onClose, onNewGame }: PlayModalProps) {
   return (
-    <ModalDialog open={open} title="Play" onClose={onClose}>
+    <ModalDialog open={open} title="Start a new game?" onClose={onClose}>
       <div className="modal-actions">
         <button
           type="button"
@@ -34,12 +33,10 @@ export function PlayModal({ open, onClose, onNewGame, onRestartGame }: PlayModal
         <button
           type="button"
           className="btn-secondary btn-secondary--large"
-          onClick={() => {
-            onRestartGame();
-            onClose();
-          }}
+          autoFocus
+          onClick={onClose}
         >
-          Restart This Game
+          Cancel
         </button>
       </div>
     </ModalDialog>
